@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# 로컬 인증서 (HTTPS 로컬 서빙용)
+*.pem
+cert.pem
+key.pem
+
+# 에디터/환경
+.vscode/
+.idea/
+*.log

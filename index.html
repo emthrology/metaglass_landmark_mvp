@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <!--
+    기본은 폰 폴백용 반응형 뷰포트.
+    글래스(HUD) 뷰가 선택되면 main.js가 width=600,height=600,user-scalable=no 로 교체한다.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>랜드마크 방위 안내</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 상태 메시지(로딩·권한·에러). 모든 뷰 공통. -->
+  <div id="status" class="status" role="status" aria-live="polite">위치 확인 중…</div>
+
+  <!-- 뷰 루트. main.js가 글래스(HUD) 또는 폰(리스트) 뷰를 여기에 렌더한다. -->
+  <main id="app" hidden></main>
+
+  <!-- main.js는 6단계에서 작성. 그 전까지는 위 정적 셸만 표시된다. -->
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

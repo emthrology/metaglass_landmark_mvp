@@ -1,0 +1,90 @@
+[
+  {
+    "id": "gyeongbokgung",
+    "name": "경복궁",
+    "lat": 37.579617,
+    "lng": 126.977041,
+    "category": "palace",
+    "description": "조선의 법궁. 1395년 창건. 광화문·근정전·경회루가 있다."
+  },
+  {
+    "id": "changdeokgung",
+    "name": "창덕궁",
+    "lat": 37.582604,
+    "lng": 126.991007,
+    "category": "palace",
+    "description": "유네스코 세계유산. 후원(비원)이 유명한 조선의 별궁."
+  },
+  {
+    "id": "deoksugung",
+    "name": "덕수궁",
+    "lat": 37.565804,
+    "lng": 126.975059,
+    "category": "palace",
+    "description": "대한제국의 황궁. 석조전 등 근대 건축이 함께 있다."
+  },
+  {
+    "id": "bukchon",
+    "name": "북촌한옥마을",
+    "lat": 37.582563,
+    "lng": 126.983052,
+    "category": "village",
+    "description": "경복궁과 창덕궁 사이 한옥 밀집 지역. 전통 가옥과 골목."
+  },
+  {
+    "id": "insadong",
+    "name": "인사동",
+    "lat": 37.574040,
+    "lng": 126.985562,
+    "category": "street",
+    "description": "전통 공예·갤러리·찻집이 모인 문화의 거리."
+  },
+  {
+    "id": "cheonggyecheon",
+    "name": "청계천",
+    "lat": 37.569621,
+    "lng": 126.978357,
+    "category": "stream",
+    "description": "도심을 가로지르는 복원 하천. 광장에서 시작한다."
+  },
+  {
+    "id": "jongmyo",
+    "name": "종묘",
+    "lat": 37.574522,
+    "lng": 126.994189,
+    "category": "shrine",
+    "description": "조선 왕과 왕비의 신위를 모신 유네스코 세계유산 사당."
+  },
+  {
+    "id": "gwangjang_market",
+    "name": "광장시장",
+    "lat": 37.570016,
+    "lng": 126.999782,
+    "category": "market",
+    "description": "빈대떡·마약김밥으로 유명한 100년 넘은 전통시장."
+  },
+  {
+    "id": "myeongdong_cathedral",
+    "name": "명동성당",
+    "lat": 37.563313,
+    "lng": 126.987406,
+    "category": "landmark",
+    "description": "한국 천주교의 상징. 고딕 양식의 1898년 완공 성당."
+  },
+  {
+    "id": "namsan_tower",
+    "name": "남산서울타워",
+    "lat": 37.551169,
+    "lng": 126.988227,
+    "category": "tower",
+    "description": "남산 정상의 전망 타워. 서울 시내가 한눈에 보인다."
+  },
+  {
+    "id": "bomun_station",
+    "name": "보문역",
+    "lat": 37.585397,
+    "lng": 127.019169,
+    "category": "station",
+    "description": "서울 지하철 6호선·우이신설선 환승역. 성북구 보문동."
+  }
+]
