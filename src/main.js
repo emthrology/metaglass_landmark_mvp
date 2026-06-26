@@ -16,8 +16,7 @@ import { createSensors, parseMockConfig } from "./sensors.js";
 import { rankLandmarks } from "./geo.js";
 import { createHudView } from "./views/hud.js";
 import { createListView } from "./views/list.js";
-
-const MAX_RANGE_M = 2000; // 최대 표시 반경 — 한 곳에 모아 조정 쉽게
+import { MAX_RANGE_M } from "./config.js";
 
 const statusEl = document.getElementById("status");
 const appEl = document.getElementById("app");

@@ -5,6 +5,24 @@
    (컴포넌트 상세 스타일은 각 뷰 단계에서 이 파일에 추가)
    ============================================================ */
 
+/* ============================================================
+   재보정 노브 — 시각 상수(폰트·대비·색)
+   글래스 실기에서 가독성 맞출 때 여기만 만진다.
+   ※ 동작 상수(반경·표시개수·평활)는 src/config.js 에 있다.
+   ============================================================ */
+:root {
+  --color-fg: #fff;        /* 고대비 전경 */
+  --color-bg: #000;        /* 가산형 도파관: 검정 = 투명 */
+  --color-accent: #8ab4f8; /* 거리/링크 강조 */
+  --color-error: #ff6b6b;
+
+  --hud-font-base: 24px;   /* HUD 본문 (문서: 최소 16, 권장 20~24) */
+  --hud-arrow-size: 44px;  /* 방향 화살표 글리프 */
+  --hud-detail-name: 40px; /* 상세 제목 */
+  --hud-detail-text: 22px; /* 상세 본문/거리 */
+  --hud-dim-opacity: 0.65; /* 비포커스 항목 흐림 */
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -18,8 +36,8 @@ body {
 
 body {
   /* 글래스: 가산형 도파관이라 검정 = 투명. 폰: 다크 테마로 동일하게 간다. */
-  background: #000;
-  color: #fff;
+  background: var(--color-bg);
+  color: var(--color-fg);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -41,11 +59,11 @@ body {
   font-size: 22px;
   font-weight: 600;
   line-height: 1.4;
-  color: #fff;
+  color: var(--color-fg);
 }
 
 .status.error {
-  color: #ff6b6b;
+  color: var(--color-error);
 }
 
 /* ============================================================
@@ -64,7 +82,7 @@ body.view-glass #app {
   position: relative;
   padding: 32px;
   /* 본문 16px+, 주요 콘텐츠 20~24px (문서 규격) */
-  font-size: 24px;
+  font-size: var(--hud-font-base);
 }
 
 /* ============================================================
@@ -90,7 +108,7 @@ body.view-glass .hud-item {
   display: flex;
   align-items: center;
   gap: 18px;
-  opacity: 0.65;
+  opacity: var(--hud-dim-opacity);
 }
 
 body.view-glass .hud-item.focused {
@@ -100,7 +118,7 @@ body.view-glass .hud-item.focused {
 
 body.view-glass .hud-arrow {
   display: inline-block;
-  font-size: 44px;
+  font-size: var(--hud-arrow-size);
   line-height: 1;
   will-change: transform; /* 회전 잦음 */
 }
@@ -129,19 +147,19 @@ body.view-glass .hud-empty {
 }
 
 body.view-glass .hud-detail-name {
-  font-size: 40px;
+  font-size: var(--hud-detail-name);
   font-weight: 700;
   margin-bottom: 8px;
 }
 
 body.view-glass .hud-detail-dist {
-  font-size: 22px;
+  font-size: var(--hud-detail-text);
   opacity: 0.8;
   margin-bottom: 20px;
 }
 
 body.view-glass .hud-detail-desc {
-  font-size: 22px;
+  font-size: var(--hud-detail-text);
   line-height: 1.5;
 }
 
@@ -181,7 +199,7 @@ body.view-phone .list-name {
 
 body.view-phone .list-dist {
   font-size: 15px;
-  color: #8ab4f8;
+  color: var(--color-accent);
   white-space: nowrap;
 }
 
@@ -195,7 +213,7 @@ body.view-phone .list-empty {
 body.view-phone .list-back {
   background: none;
   border: none;
-  color: #8ab4f8;
+  color: var(--color-accent);
   font-size: 16px;
   padding: 8px 0;
   cursor: pointer;
@@ -209,7 +227,7 @@ body.view-phone .list-detail-name {
 
 body.view-phone .list-detail-dist {
   font-size: 15px;
-  color: #8ab4f8;
+  color: var(--color-accent);
   margin-bottom: 16px;
 }
 

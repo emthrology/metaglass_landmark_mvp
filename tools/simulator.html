@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>글래스 시뮬레이터 — 랜드마크 HUD</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      gap: 24px;
+      padding: 24px;
+      flex-wrap: wrap;
+      background: #0d0f12;
+      color: #e8eaed;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    }
+
+    /* ---- 무대(장면) ---- */
+    .stage {
+      position: relative;
+      width: 600px;
+      height: 600px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex: 0 0 auto;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+    }
+    .stage--outdoor { background: linear-gradient(#bcd6f2 0%, #dfe9f3 45%, #9fae8e 46%, #6f7d5a 100%); }
+    .stage--dusk    { background: linear-gradient(#2a3a55 0%, #4a3b52 50%, #2b2622 51%, #14110e 100%); }
+    .stage--indoor  { background: linear-gradient(#3a3d42 0%, #25282c 100%); }
+    .stage--black   { background: #000; }
+
+    .stage iframe {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 600px;
+      border: 0;
+      background: transparent;
+    }
+    .stage iframe.blend { mix-blend-mode: screen; }
+
+    .stage .caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(0, 0, 0, 0.35);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    /* ---- 컨트롤 패널 ---- */
+    .panel { flex: 1 1 280px; max-width: 360px; }
+    .panel h1 { font-size: 18px; margin: 0 0 4px; }
+    .panel .sub { font-size: 12px; color: #9aa0a6; margin: 0 0 20px; }
+    .field { margin-bottom: 18px; }
+    .field > label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .field select, .field input[type="range"] { width: 100%; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .row .val { font-variant-numeric: tabular-nums; color: #8ab4f8; min-width: 48px; text-align: right; }
+    .check { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+    .hint { font-size: 12px; color: #9aa0a6; line-height: 1.6; margin-top: 4px; }
+    code { background: #1b1e22; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+    .field button {
+      font: inherit; padding: 6px 14px; border-radius: 6px;
+      border: 1px solid #3a3f45; background: #1b1e22; color: #e8eaed; cursor: pointer;
+    }
+    .field button:disabled { opacity: 0.45; cursor: default; }
+    .field button:not(:disabled):hover { background: #262a30; }
+    .divider { border: 0; border-top: 1px solid #20242a; margin: 20px 0; }
+  </style>
+</head>
+<body>
+  <div class="stage stage--dusk" id="stage">
+    <iframe id="hud" class="blend" title="글래스 HUD"></iframe>
+    <div class="caption">600×600 단안 디스플레이 · 검정 = 투명(가산형 도파관 근사)</div>
+  </div>
+
+  <aside class="panel">
+    <h1>글래스 시뮬레이터</h1>
+    <p class="sub">글래스 없이 HUD 가독성·화살표·상호작용을 미리 본다. 우측 값은 mock 센서로 실시간 주입.</p>
+
+    <div class="field">
+      <label for="scene">배경 장면</label>
+      <select id="scene">
+        <option value="dusk">도심 황혼 (중간)</option>
+        <option value="outdoor">야외 밝음 (글레어 테스트)</option>
+        <option value="indoor">실내 어두움</option>
+        <option value="black">검정 (순수 HUD)</option>
+      </select>
+      <p class="hint">밝은 장면일수록 가산형 디스플레이가 흐려진다 — 다크 배경 규칙의 이유.</p>
+    </div>
+
+    <div class="field">
+      <label class="check"><input type="checkbox" id="blend" checked /> 가산형 블렌드(검정=투명)</label>
+      <p class="hint">일부 브라우저가 iframe 블렌드를 미지원하면 끄고 보세요(검정 배경으로 표시).</p>
+    </div>
+
+    <div class="field">
+      <label for="loc">현재 위치 (즉시 이동)</label>
+      <select id="loc"></select>
+      <p class="hint">컷오프 2000m 밖 랜드마크는 표시되지 않음.</p>
+    </div>
+
+    <div class="field">
+      <label for="heading">헤딩 (머리 방향, 0=북)</label>
+      <div class="row">
+        <input type="range" id="heading" min="0" max="359" value="0" />
+        <span class="val" id="headingVal">0°</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="check"><input type="checkbox" id="spin" /> 자동 회전 (둘러보기)</label>
+      <div class="row">
+        <input type="range" id="spinSpeed" min="5" max="90" value="25" />
+        <span class="val" id="spinVal">25°/s</span>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- ▶ 스팟 → 스팟 이동 시뮬레이션 -->
+    <div class="field">
+      <label for="dest">이동 — 도착지</label>
+      <select id="dest"></select>
+      <div class="row" style="margin-top: 8px">
+        <input type="range" id="travelDur" min="3" max="30" value="8" />
+        <span class="val" id="travelDurVal">8s</span>
+      </div>
+      <label class="check" style="margin-top: 8px">
+        <input type="checkbox" id="faceTravel" checked /> 이동 방향 바라보기
+      </label>
+      <div class="row" style="margin-top: 10px">
+        <button id="go" type="button">출발 ▶</button>
+        <button id="stop" type="button" disabled>정지</button>
+        <span class="val" id="travelStat" style="min-width: 56px"></span>
+      </div>
+      <p class="hint">현재 위치 → 도착지 직선 이동하며 위치를 실시간 갱신 — 거리·정렬·컷오프 진입/이탈을 관찰.</p>
+    </div>
+
+    <p class="hint">
+      입력: 무대를 클릭해 포커스한 뒤 <code>↑↓←→</code> 포커스 이동, <code>Enter</code> 상세, <code>Esc</code> 닫기.<br />
+      (실제 Neural Band 스왑/탭이 이 키 이벤트로 들어온다.)
+    </p>
+  </aside>
+
+  <script type="module">
+    import { bearingDeg } from "../src/geo.js";
+
+    const $ = (id) => document.getElementById(id);
+    const hud = $("hud");
+    const stage = $("stage");
+    let landmarks = [];
+    let curLat = 0, curLng = 0, heading = 0;
+
+    function post(msg) {
+      hud.contentWindow &&
+        hud.contentWindow.postMessage({ type: "mock-sensor", ...msg }, "*");
+    }
+    function sendHeading(h) {
+      heading = ((h % 360) + 360) % 360;
+      $("heading").value = Math.round(heading);
+      $("headingVal").textContent = Math.round(heading) + "°";
+      post({ heading });
+    }
+    function sendPos(lat, lng) {
+      curLat = lat;
+      curLng = lng;
+      post({ lat, lng });
+    }
+
+    // 장면 / 블렌드
+    $("scene").addEventListener("change", (e) => {
+      stage.className = "stage stage--" + e.target.value;
+    });
+    $("blend").addEventListener("change", (e) => {
+      hud.classList.toggle("blend", e.target.checked);
+    });
+
+    // 현재 위치 즉시 이동(텔레포트)
+    $("loc").addEventListener("change", (e) => {
+      const lm = landmarks[+e.target.value];
+      if (lm) sendPos(lm.lat, lm.lng);
+    });
+
+    // 헤딩 슬라이더
+    $("heading").addEventListener("input", (e) => sendHeading(+e.target.value));
+
+    // 자동 회전
+    const spinSpeed = $("spinSpeed");
+    spinSpeed.addEventListener("input", () => {
+      $("spinVal").textContent = spinSpeed.value + "°/s";
+    });
+    let spinning = false, spinLast = 0;
+    $("spin").addEventListener("change", (e) => {
+      spinning = e.target.checked;
+      spinLast = performance.now();
+      if (spinning) requestAnimationFrame(spinTick);
+    });
+    function spinTick(now) {
+      if (!spinning) return;
+      const dt = (now - spinLast) / 1000;
+      spinLast = now;
+      sendHeading(heading + Number(spinSpeed.value) * dt);
+      requestAnimationFrame(spinTick);
+    }
+
+    // ---- 스팟 → 스팟 이동 ----
+    const travelDur = $("travelDur");
+    travelDur.addEventListener("input", () => {
+      $("travelDurVal").textContent = travelDur.value + "s";
+    });
+    let travelRAF = 0;
+    function endTravel(statusText) {
+      if (travelRAF) cancelAnimationFrame(travelRAF);
+      travelRAF = 0;
+      $("go").disabled = false;
+      $("stop").disabled = true;
+      if (statusText !== undefined) $("travelStat").textContent = statusText;
+    }
+    $("stop").addEventListener("click", () => endTravel("정지"));
+    $("go").addEventListener("click", () => {
+      const to = landmarks[+$("dest").value];
+      if (!to) return;
+      const from = { lat: curLat, lng: curLng };
+      const durMs = Number(travelDur.value) * 1000;
+      const t0 = performance.now();
+
+      // 이동 방향 바라보기: 진행 방위로 헤딩 고정(직선이라 거의 일정). 자동회전과 충돌 방지로 spin off.
+      if ($("faceTravel").checked) {
+        spinning = false;
+        $("spin").checked = false;
+        sendHeading(bearingDeg(from.lat, from.lng, to.lat, to.lng));
+      }
+
+      $("go").disabled = true;
+      $("stop").disabled = false;
+      const step = (now) => {
+        const t = Math.min((now - t0) / durMs, 1);
+        sendPos(
+          from.lat + (to.lat - from.lat) * t,
+          from.lng + (to.lng - from.lng) * t
+        );
+        $("travelStat").textContent = Math.round(t * 100) + "%";
+        if (t < 1) {
+          travelRAF = requestAnimationFrame(step);
+        } else {
+          $("loc").value = String(landmarks.indexOf(to));
+          endTravel("도착");
+        }
+      };
+      travelRAF = requestAnimationFrame(step);
+    });
+
+    // 랜드마크 로드 → 드롭다운 채우기 + iframe 초기화
+    fetch("../data/landmarks.json")
+      .then((r) => r.json())
+      .then((list) => {
+        landmarks = list;
+        const opts = list
+          .map((lm, i) => `<option value="${i}">${lm.name}</option>`)
+          .join("");
+        $("loc").innerHTML = opts;
+        $("dest").innerHTML = opts;
+        $("dest").value = String(Math.min(1, list.length - 1)); // 기본 도착지: 두 번째
+        const s = list[0];
+        curLat = s.lat;
+        curLng = s.lng;
+        hud.src = `../index.html?mock=1&view=glass&lat=${s.lat}&lng=${s.lng}&heading=0`;
+      })
+      .catch((err) => {
+        document.querySelector(".panel .sub").textContent =
+          "landmarks.json 로드 실패 — 로컬 서버로 열었는지 확인하세요.";
+        console.error(err);
+      });
+
+    // iframe 로드 직후 현재 값으로 동기화
+    hud.addEventListener("load", () => {
+      setTimeout(() => {
+        post({ lat: curLat, lng: curLng });
+        sendHeading(heading);
+      }, 60);
+    });
+  </script>
+</body>
+</html>
