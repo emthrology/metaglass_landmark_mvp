@@ -8,8 +8,7 @@
    ============================================================ */
 
 import { formatDistance, relativeBearingDeg } from "../geo.js";
-
-const HUD_LIMIT = 3; // 시야를 가리지 않도록 최대 3개
+import { HUD_LIMIT } from "../config.js";
 
 function escapeHtml(s) {
   return String(s).replace(

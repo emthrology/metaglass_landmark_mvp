@@ -11,6 +11,7 @@
    ============================================================ */
 
 import { createHeadingSmoother } from "./geo.js";
+import { HEADING_SMOOTHING_ALPHA } from "./config.js";
 
 /** mock 기본값 — 경복궁(데이터셋 한가운데) */
 const DEFAULT_MOCK = { lat: 37.579617, lng: 126.977041, heading: 0, spin: 0 };
@@ -52,7 +53,10 @@ export function parseMockConfig(search = "") {
  * @param {object|null} [opts.mockConfig]  parseMockConfig() 결과. 있으면 mock 모드.
  * @param {number} [opts.smoothingAlpha]   방위 평활 계수(0.1~0.2)
  */
-export function createSensors({ mockConfig = null, smoothingAlpha = 0.15 } = {}) {
+export function createSensors({
+  mockConfig = null,
+  smoothingAlpha = HEADING_SMOOTHING_ALPHA,
+} = {}) {
   const positionCbs = [];
   const headingCbs = [];
   const actionCbs = [];
@@ -162,6 +166,18 @@ export function createSensors({ mockConfig = null, smoothingAlpha = 0.15 } = {})
 
     // 책상에서도 키보드로 입력 검증 가능하게 유지
     startKeyInput();
+
+    // dev 채널: 시뮬레이터(tools/simulator.html)가 헤딩·위치를 실시간 주입. mock 한정.
+    const onMessage = (e) => {
+      const d = e.data;
+      if (!d || d.type !== "mock-sensor") return;
+      if (typeof d.heading === "number") emitHeading(smoother.update(d.heading));
+      if (typeof d.lat === "number" && typeof d.lng === "number") {
+        emitPosition(d.lat, d.lng, 5);
+      }
+    };
+    window.addEventListener("message", onMessage);
+    cleanups.push(() => window.removeEventListener("message", onMessage));
   }
 
   return {
