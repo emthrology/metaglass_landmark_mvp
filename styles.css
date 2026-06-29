@@ -236,3 +236,28 @@ body.view-phone .list-detail-desc {
   line-height: 1.6;
   opacity: 0.92;
 }
+
+/* ---- 폰 상세 이미지 갤러리 (세로 스크롤) ---- */
+body.view-phone .list-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+body.view-phone .list-figure {
+  margin: 0;
+}
+
+body.view-phone .list-photo {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  background: #161616; /* 로드 전/투명 영역 플레이스홀더 */
+}
+
+body.view-phone .list-caption {
+  margin-top: 6px;
+  font-size: 13px;
+  opacity: 0.7;
+}

@@ -47,6 +47,31 @@ export function createListView(root) {
     });
   }
 
+  // 상세 이미지 갤러리(세로 스크롤). 깨진 이미지는 figure째 숨겨 빈 자리/캡션이 남지 않게 한다.
+  function renderGallery(lm) {
+    const images = lm.images || [];
+    if (images.length === 0) return "";
+    const figures = images
+      .map(
+        (im) => `
+        <figure class="list-figure">
+          <img class="list-photo" src="${escapeHtml(im.src)}" alt="${escapeHtml(
+          lm.name
+        )}" loading="lazy" decoding="async"
+            onerror="this.closest('.list-figure').style.display='none'">
+          ${
+            im.caption
+              ? `<figcaption class="list-caption">${escapeHtml(
+                  im.caption
+                )}</figcaption>`
+              : ""
+          }
+        </figure>`
+      )
+      .join("");
+    return `<div class="list-gallery">${figures}</div>`;
+  }
+
   function renderDetail(lm) {
     root.innerHTML = `
       <div class="list-detail">
@@ -54,6 +79,7 @@ export function createListView(root) {
         <h1 class="list-detail-name">${escapeHtml(lm.name)}</h1>
         <div class="list-detail-dist">${formatDistance(lm.distanceM)}</div>
         <p class="list-detail-desc">${escapeHtml(lm.description || "")}</p>
+        ${renderGallery(lm)}
       </div>`;
     root.querySelector(".list-back").addEventListener("click", () => {
       detailItem = null;

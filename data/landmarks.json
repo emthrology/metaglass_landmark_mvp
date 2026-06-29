@@ -5,7 +5,10 @@
     "lat": 37.579617,
     "lng": 126.977041,
     "category": "palace",
-    "description": "조선의 법궁. 1395년 창건. 광화문·근정전·경회루가 있다."
+    "description": "조선의 법궁. 1395년 창건. 광화문·근정전·경회루가 있다.",
+    "images": [
+      { "src": "assets/landmarks/gyeongbokgung/01.webp" }
+    ]
   },
   {
     "id": "changdeokgung",
@@ -13,7 +16,10 @@
     "lat": 37.582604,
     "lng": 126.991007,
     "category": "palace",
-    "description": "유네스코 세계유산. 후원(비원)이 유명한 조선의 별궁."
+    "description": "유네스코 세계유산. 후원(비원)이 유명한 조선의 별궁.",
+    "images": [
+      { "src": "assets/landmarks/changdeokgung/01.png" }
+    ]
   },
   {
     "id": "deoksugung",
@@ -21,7 +27,10 @@
     "lat": 37.565804,
     "lng": 126.975059,
     "category": "palace",
-    "description": "대한제국의 황궁. 석조전 등 근대 건축이 함께 있다."
+    "description": "대한제국의 황궁. 석조전 등 근대 건축이 함께 있다.",
+    "images": [
+      { "src": "assets/landmarks/deoksugung/01.jpg" }
+    ]
   },
   {
     "id": "bukchon",
@@ -29,7 +38,10 @@
     "lat": 37.582563,
     "lng": 126.983052,
     "category": "village",
-    "description": "경복궁과 창덕궁 사이 한옥 밀집 지역. 전통 가옥과 골목."
+    "description": "경복궁과 창덕궁 사이 한옥 밀집 지역. 전통 가옥과 골목.",
+    "images": [
+      { "src": "assets/landmarks/bukchon/01.jpg" }
+    ]
   },
   {
     "id": "insadong",
@@ -37,7 +49,10 @@
     "lat": 37.574040,
     "lng": 126.985562,
     "category": "street",
-    "description": "전통 공예·갤러리·찻집이 모인 문화의 거리."
+    "description": "전통 공예·갤러리·찻집이 모인 문화의 거리.",
+    "images": [
+      { "src": "assets/landmarks/insadong/01.webp" }
+    ]
   },
   {
     "id": "cheonggyecheon",
@@ -45,7 +60,10 @@
     "lat": 37.569621,
     "lng": 126.978357,
     "category": "stream",
-    "description": "도심을 가로지르는 복원 하천. 광장에서 시작한다."
+    "description": "도심을 가로지르는 복원 하천. 광장에서 시작한다.",
+    "images": [
+      { "src": "assets/landmarks/cheonggyecheon/01.webp" }
+    ]
   },
   {
     "id": "jongmyo",
@@ -53,7 +71,10 @@
     "lat": 37.574522,
     "lng": 126.994189,
     "category": "shrine",
-    "description": "조선 왕과 왕비의 신위를 모신 유네스코 세계유산 사당."
+    "description": "조선 왕과 왕비의 신위를 모신 유네스코 세계유산 사당.",
+    "images": [
+      { "src": "assets/landmarks/jongmyo/01.jpg" }
+    ]
   },
   {
     "id": "gwangjang_market",
@@ -61,7 +82,10 @@
     "lat": 37.570016,
     "lng": 126.999782,
     "category": "market",
-    "description": "빈대떡·마약김밥으로 유명한 100년 넘은 전통시장."
+    "description": "빈대떡·마약김밥으로 유명한 100년 넘은 전통시장.",
+    "images": [
+      { "src": "assets/landmarks/gwangjang_market/01.jpg" }
+    ]
   },
   {
     "id": "myeongdong_cathedral",
@@ -69,7 +93,10 @@
     "lat": 37.563313,
     "lng": 126.987406,
     "category": "landmark",
-    "description": "한국 천주교의 상징. 고딕 양식의 1898년 완공 성당."
+    "description": "한국 천주교의 상징. 고딕 양식의 1898년 완공 성당.",
+    "images": [
+      { "src": "assets/landmarks/myeongdong_cathedral/01.jpg" }
+    ]
   },
   {
     "id": "namsan_tower",
@@ -77,7 +104,10 @@
     "lat": 37.551169,
     "lng": 126.988227,
     "category": "tower",
-    "description": "남산 정상의 전망 타워. 서울 시내가 한눈에 보인다."
+    "description": "남산 정상의 전망 타워. 서울 시내가 한눈에 보인다.",
+    "images": [
+      { "src": "assets/landmarks/namsan_tower/01.webp" }
+    ]
   },
   {
     "id": "bomun_station",
@@ -85,6 +115,9 @@
     "lat": 37.585397,
     "lng": 127.019169,
     "category": "station",
-    "description": "서울 지하철 6호선·우이신설선 환승역. 성북구 보문동."
+    "description": "서울 지하철 6호선·우이신설선 환승역. 성북구 보문동.",
+    "images": [
+      { "src": "assets/landmarks/bomun_station/01.jpg" }
+    ]
   }
 ]

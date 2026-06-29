@@ -30,6 +30,37 @@ export function isValidLandmark(lm) {
 }
 
 /**
+ * 랜드마크 이미지 목록 정규화. (순수 함수, 테스트 가능)
+ * - 각 항목은 문자열(src) 또는 {src, caption} 형태를 허용 → {src, caption?}로 통일.
+ * - src는 비지 않은 문자열이어야 하고, 번들 상대경로만 허용(외부 URL은 스킵).
+ *   (CLAUDE.md: 외부 네트워크 호출 없음.)
+ * - 이미지는 장식적이라 불량 항목만 건너뛰고 랜드마크 자체는 탈락시키지 않는다.
+ * @param {unknown} images
+ * @returns {Array<{src: string, caption?: string}>}
+ */
+export function normalizeImages(images) {
+  if (!Array.isArray(images)) return [];
+  const out = [];
+  for (const item of images) {
+    const src = typeof item === "string" ? item : item && item.src;
+    if (typeof src !== "string" || src.trim() === "") {
+      console.warn("[landmarks] 불량 이미지 건너뜀(src 없음):", item);
+      continue;
+    }
+    if (/^(https?:)?\/\//i.test(src.trim())) {
+      console.warn("[landmarks] 외부 URL 이미지 스킵(번들 상대경로만 허용):", src);
+      continue;
+    }
+    const out_item = { src: src.trim() };
+    if (item && typeof item.caption === "string" && item.caption.trim() !== "") {
+      out_item.caption = item.caption.trim();
+    }
+    out.push(out_item);
+  }
+  return out;
+}
+
+/**
  * 목록에서 정상 항목만 골라내고 불량은 경고. (순수 함수, 테스트 가능)
  * @param {unknown} list
  * @returns {Array}
@@ -51,7 +82,7 @@ export function validateLandmarks(list) {
       continue;
     }
     seenIds.add(lm.id);
-    valid.push(lm);
+    valid.push({ ...lm, images: normalizeImages(lm.images) });
   }
   return valid;
 }
