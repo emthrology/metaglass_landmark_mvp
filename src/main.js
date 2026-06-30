@@ -17,6 +17,7 @@ import { rankLandmarks } from "./geo.js";
 import { createHudView } from "./views/hud.js";
 import { createListView } from "./views/list.js";
 import { MAX_RANGE_M } from "./config.js";
+import { t, getLocale, localizeLandmark } from "./i18n.js";
 
 const statusEl = document.getElementById("status");
 const appEl = document.getElementById("app");
@@ -56,11 +57,11 @@ function applyGlassViewport() {
 
 /** 센서 시작은 사용자 제스처 안에서(iOS 권한). 탭/Enter로 트리거. */
 function gateStart(onStart) {
-  setStatus("탭하여 시작");
+  setStatus(t("status_tap_to_start"));
   const trigger = () => {
     statusEl.removeEventListener("click", onClick);
     window.removeEventListener("keydown", onKey);
-    setStatus("위치 확인 중…");
+    setStatus(t("status_locating"));
     onStart();
   };
   const onClick = () => trigger();
@@ -72,17 +73,21 @@ function gateStart(onStart) {
 }
 
 async function main() {
+  // 0) 로케일 적용 (?lang= 또는 기본 en). 문서 언어·타이틀 반영.
+  document.documentElement.lang = getLocale();
+  document.title = t("app_title");
+
   // 1) 뷰 선택
   const viewName = chooseView();
   document.body.classList.add(viewName === "glass" ? "view-glass" : "view-phone");
   if (viewName === "glass") applyGlassViewport();
 
-  // 2) 데이터 로드
+  // 2) 데이터 로드 (현재 로케일로 name/description 현지화)
   let landmarks;
   try {
-    landmarks = await loadLandmarks();
+    landmarks = (await loadLandmarks()).map(localizeLandmark);
   } catch (err) {
-    setStatus("데이터 로드 실패", true);
+    setStatus(t("status_data_load_failed"), true);
     console.error(err);
     return;
   }
@@ -129,19 +134,19 @@ async function main() {
     }
   });
 
-  sensors.onError(({ type, message }) => {
+  sensors.onError(({ type, message, code }) => {
     if (type === "gps" && !hasFix) {
-      // 위치를 한 번도 못 잡았으면 치명적 — 진행 불가 안내
-      setStatus(message || "위치를 사용할 수 없습니다.", true);
+      // 위치를 한 번도 못 잡았으면 치명적 — 진행 불가 안내(코드 우선, 없으면 일반 문구)
+      setStatus(code ? t(code) : t("status_location_unavailable"), true);
     } else if (type === "orientation") {
       // 방위 실패는 비치명적: 위치/거리는 유효. 콘솔 경고만(뷰는 계속).
-      console.warn("[sensors] 방위 사용 불가:", message);
+      console.warn("[sensors] orientation unavailable:", code, message);
     }
   });
 
   // 4) 시작 — mock은 권한 불필요하니 즉시, 실제는 제스처 게이트
   if (sensors.isMock) {
-    setStatus("위치 확인 중…");
+    setStatus(t("status_locating"));
     sensors.start();
   } else {
     gateStart(() => sensors.start());

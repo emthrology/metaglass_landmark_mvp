@@ -14,3 +14,9 @@ export const HUD_LIMIT = 4;
 
 /** 방위 평활 계수(0.1~0.2). 클수록 빠르게 따라오고 떨림↑, 작을수록 안정·지연↑. */
 export const HEADING_SMOOTHING_ALPHA = 0.15;
+
+/** 기본 언어. ?lang= 이 없거나 미지원이면 이 값으로. (요구사항: 기본 en) */
+export const DEFAULT_LOCALE = "en";
+
+/** 지원 언어. ?lang= 값이 이 목록에 있어야 적용된다. */
+export const SUPPORTED_LOCALES = ["en", "ko"];

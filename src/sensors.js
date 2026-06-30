@@ -69,8 +69,9 @@ export function createSensors({
     positionCbs.forEach((cb) => cb({ lat, lng, accuracy }));
   const emitHeading = (deg) => headingCbs.forEach((cb) => cb(deg));
   const emitAction = (action) => actionCbs.forEach((cb) => cb(action));
-  const emitError = (type, message) =>
-    errorCbs.forEach((cb) => cb({ type, message }));
+  // code = i18n 키(있으면 UI가 번역). message = 디버그/폴백용(브라우저 원문 등).
+  const emitError = (type, message, code) =>
+    errorCbs.forEach((cb) => cb({ type, message, code }));
 
   // ---- 입력: keydown → 의미 단위 액션 (글래스/키보드) ----
   function startKeyInput() {
@@ -87,7 +88,7 @@ export function createSensors({
   // ---- GPS ----
   function startGps() {
     if (!("geolocation" in navigator)) {
-      emitError("gps", "이 기기/브라우저는 위치를 지원하지 않습니다.");
+      emitError("gps", "geolocation unsupported", "err_gps_unsupported");
       return;
     }
     const id = navigator.geolocation.watchPosition(
@@ -97,7 +98,7 @@ export function createSensors({
           pos.coords.longitude,
           pos.coords.accuracy
         ),
-      (err) => emitError("gps", err.message || "위치 권한이 필요합니다."),
+      (err) => emitError("gps", err.message, "err_gps_denied"),
       { enableHighAccuracy: true, maximumAge: 1000, timeout: 15000 }
     );
     cleanups.push(() => navigator.geolocation.clearWatch(id));
@@ -125,11 +126,11 @@ export function createSensors({
       try {
         const res = await DOE.requestPermission();
         if (res !== "granted") {
-          emitError("orientation", "방위 권한이 거부되었습니다.");
+          emitError("orientation", "orientation permission denied", "err_orientation_denied");
           return;
         }
       } catch {
-        emitError("orientation", "방위 권한 요청에 실패했습니다.");
+        emitError("orientation", "orientation permission request failed", "err_orientation_failed");
         return;
       }
     }
@@ -207,7 +208,7 @@ export function createSensors({
               pos.coords.longitude,
               pos.coords.accuracy
             ),
-          (err) => emitError("gps", err.message || "위치 갱신 실패"),
+          (err) => emitError("gps", err.message, "err_gps_update_failed"),
           { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 }
         );
       }
