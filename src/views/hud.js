@@ -9,6 +9,7 @@
 
 import { formatDistance, relativeBearingDeg } from "../geo.js";
 import { HUD_LIMIT } from "../config.js";
+import { t } from "../i18n.js";
 
 function escapeHtml(s) {
   return String(s).replace(
@@ -34,7 +35,7 @@ export function createHudView(root) {
     const items = shown();
 
     if (items.length === 0) {
-      root.innerHTML = `<div class="hud-empty">근처에 랜드마크 없음</div>`;
+      root.innerHTML = `<div class="hud-empty">${t("hud_empty")}</div>`;
       return;
     }
 
@@ -45,7 +46,7 @@ export function createHudView(root) {
           <div class="hud-detail-name">${escapeHtml(lm.name)}</div>
           <div class="hud-detail-dist">${formatDistance(lm.distanceM)}</div>
           <p class="hud-detail-desc">${escapeHtml(lm.description || "")}</p>
-          <div class="hud-hint">Esc 닫기 · ←→ 전환</div>
+          <div class="hud-hint">${t("hud_hint_detail")}</div>
         </div>`;
       return;
     }
@@ -63,7 +64,9 @@ export function createHudView(root) {
           </li>`;
       })
       .join("");
-    root.innerHTML = `<ul class="hud-list">${rows}</ul><div class="hud-hint">↑↓ 이동 · Enter 상세</div>`;
+    root.innerHTML = `<ul class="hud-list">${rows}</ul><div class="hud-hint">${t(
+      "hud_hint_list"
+    )}</div>`;
   }
 
   return {

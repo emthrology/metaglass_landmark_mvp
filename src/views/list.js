@@ -7,6 +7,7 @@
    ============================================================ */
 
 import { formatDistance } from "../geo.js";
+import { t } from "../i18n.js";
 
 function escapeHtml(s) {
   return String(s).replace(
@@ -25,11 +26,11 @@ export function createListView(root) {
       return;
     }
     if (ranked.length === 0) {
-      root.innerHTML = `<div class="list-empty">근처에 랜드마크가 없습니다</div>`;
+      root.innerHTML = `<div class="list-empty">${t("list_empty")}</div>`;
       return;
     }
     root.innerHTML = `
-      <h1 class="list-title">근처 랜드마크</h1>
+      <h1 class="list-title">${t("list_title")}</h1>
       <ul class="list">${ranked
         .map(
           (lm, i) => `
@@ -75,7 +76,7 @@ export function createListView(root) {
   function renderDetail(lm) {
     root.innerHTML = `
       <div class="list-detail">
-        <button class="list-back" type="button">← 목록</button>
+        <button class="list-back" type="button">${t("list_back")}</button>
         <h1 class="list-detail-name">${escapeHtml(lm.name)}</h1>
         <div class="list-detail-dist">${formatDistance(lm.distanceM)}</div>
         <p class="list-detail-desc">${escapeHtml(lm.description || "")}</p>

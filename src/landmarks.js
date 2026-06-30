@@ -125,7 +125,7 @@ export async function loadLandmarks() {
   }
 
   if (!validated || validated.length === 0) {
-    throw new Error("랜드마크 데이터를 불러오지 못했습니다.");
+    throw new Error("Failed to load landmark data.");
   }
 
   cached = validated;

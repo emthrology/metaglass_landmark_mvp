@@ -69,6 +69,8 @@ landmark-hud-mvp/
 │   ├── sensors.js    # GPS·방위·입력 구독 + 스무딩 (실제/mock 공급자)
 │   ├── geo.js        # haversine 거리, bearing, 상대 방위 계산 (순수 함수)
 │   ├── landmarks.js  # landmarks.json 로드·검증·캐시
+│   ├── config.js     # 동작·도메인 상수 (반경·표시개수·평활·기본 로케일)
+│   ├── i18n.js       # UI 문구 사전 + 로케일 해석 + 콘텐츠 현지화
 │   └── views/
 │       ├── hud.js    # 글래스 뷰: 600×600 화살표/거리/이름, 상세 패널
 │       └── list.js   # 폰 폴백 뷰: 거리순 리스트, 탭 상세
@@ -113,6 +115,22 @@ MVP 코드는 **전부 구현 완료**. 모든 모듈은 Node 기반으로 검�
 
 - `lat`/`lng`는 십진수 도(degree). `id`는 고유.
 - MVP 테스트용으로 사용자 현재 위치 근처 좌표 5~10개를 넣어둘 것.
+- **다국어 콘텐츠**: `name`/`description`은 **기본 로케일(en) 값**이고, `name_ko`·`description_ko`처럼
+  `_<locale>` 변형을 추가하면 그 언어에서 우선 사용된다. 변형이 없으면 기본(en)으로 폴백. (아래 "다국어" 참조)
+
+## 다국어 (i18n)
+
+**기본 언어는 영어(en).** UI 문구와 랜드마크 콘텐츠 둘 다 현지화하며, 노브는 한 곳에 모은다.
+
+- **로케일 결정**: `?lang=` 쿼리로 강제(`en`/`ko`). 없거나 미지원이면 `config.js`의 `DEFAULT_LOCALE`(=`en`).
+  자동 감지(navigator.language)는 의도적으로 안 함 — "기본 en"을 예측 가능하게 유지. 지원 목록은 `SUPPORTED_LOCALES`.
+- **UI 문구**: `src/i18n.js`의 `STRINGS = { en, ko }` 사전에 같은 키로 양쪽을 둔다. 뷰·main은 `t(key)`로 가져온다.
+  폴백 순서: 현재 로케일 → en → 키 문자열. **새 문구 = 사전 한 곳에 키 추가**(코드에 문자열 흩지 말 것, config·styles 노브 원칙과 동일).
+- **콘텐츠 현지화**: `localizeLandmark(lm)`가 `name`/`description`을 현재 로케일로 바꿔준다.
+  main.js가 로드 직후 `landmarks.map(localizeLandmark)`로 1회 적용 → 이후 geo·뷰는 로케일을 몰라도 된다(센서 추상화와 같은 패턴).
+- **센서 에러도 i18n**: `sensors.js`는 에러를 `{type, message, code}`로 방출. `code`가 i18n 키(`err_gps_denied` 등)고,
+  main.js가 `t(code)`로 번역해 표시한다. `message`는 브라우저 원문/디버그용 폴백.
+- **문서 언어**: main.js가 `<html lang>`과 `document.title`을 현재 로케일로 설정. index.html 정적 폴백 문구는 en.
 - **`images`(선택)**: 상세 화면용 사진. **폰 폴백 뷰에서만** 쓰고 **글래스 HUD에는 띄우지 않는다**(이유는 아래 "HUD 렌더링 규칙" 참조).
   - 항목은 문자열(`"경로"`) 또는 `{ "src": "경로", "caption": "선택" }`. `landmarks.js`가 `{src, caption?}`로 정규화.
   - `src`는 **번들 상대경로만**(`index.html` 기준, 예 `assets/landmarks/<id>/01.jpg`). 외부 URL은 스킵(외부 네트워크 호출 금지).

@@ -1,121 +1,143 @@
 [
   {
     "id": "gyeongbokgung",
-    "name": "경복궁",
+    "name": "Gyeongbokgung Palace",
+    "name_ko": "경복궁",
     "lat": 37.579617,
     "lng": 126.977041,
     "category": "palace",
-    "description": "조선의 법궁. 1395년 창건. 광화문·근정전·경회루가 있다.",
+    "description": "The main royal palace of the Joseon dynasty, founded in 1395. Home to Gwanghwamun Gate, Geunjeongjeon Hall, and Gyeonghoeru Pavilion.",
+    "description_ko": "조선의 법궁. 1395년 창건. 광화문·근정전·경회루가 있다.",
     "images": [
       { "src": "assets/landmarks/gyeongbokgung/01.webp" }
     ]
   },
   {
     "id": "changdeokgung",
-    "name": "창덕궁",
+    "name": "Changdeokgung Palace",
+    "name_ko": "창덕궁",
     "lat": 37.582604,
     "lng": 126.991007,
     "category": "palace",
-    "description": "유네스코 세계유산. 후원(비원)이 유명한 조선의 별궁.",
+    "description": "A UNESCO World Heritage Site; a Joseon detached palace famous for its rear garden (Huwon).",
+    "description_ko": "유네스코 세계유산. 후원(비원)이 유명한 조선의 별궁.",
     "images": [
       { "src": "assets/landmarks/changdeokgung/01.png" }
     ]
   },
   {
     "id": "deoksugung",
-    "name": "덕수궁",
+    "name": "Deoksugung Palace",
+    "name_ko": "덕수궁",
     "lat": 37.565804,
     "lng": 126.975059,
     "category": "palace",
-    "description": "대한제국의 황궁. 석조전 등 근대 건축이 함께 있다.",
+    "description": "The imperial palace of the Korean Empire, blending traditional halls with modern buildings such as Seokjojeon.",
+    "description_ko": "대한제국의 황궁. 석조전 등 근대 건축이 함께 있다.",
     "images": [
       { "src": "assets/landmarks/deoksugung/01.jpg" }
     ]
   },
   {
     "id": "bukchon",
-    "name": "북촌한옥마을",
+    "name": "Bukchon Hanok Village",
+    "name_ko": "북촌한옥마을",
     "lat": 37.582563,
     "lng": 126.983052,
     "category": "village",
-    "description": "경복궁과 창덕궁 사이 한옥 밀집 지역. 전통 가옥과 골목.",
+    "description": "A dense cluster of traditional hanok houses between Gyeongbokgung and Changdeokgung, with old homes and alleys.",
+    "description_ko": "경복궁과 창덕궁 사이 한옥 밀집 지역. 전통 가옥과 골목.",
     "images": [
       { "src": "assets/landmarks/bukchon/01.jpg" }
     ]
   },
   {
     "id": "insadong",
-    "name": "인사동",
+    "name": "Insadong",
+    "name_ko": "인사동",
     "lat": 37.574040,
     "lng": 126.985562,
     "category": "street",
-    "description": "전통 공예·갤러리·찻집이 모인 문화의 거리.",
+    "description": "A cultural street lined with traditional crafts, galleries, and tea houses.",
+    "description_ko": "전통 공예·갤러리·찻집이 모인 문화의 거리.",
     "images": [
       { "src": "assets/landmarks/insadong/01.webp" }
     ]
   },
   {
     "id": "cheonggyecheon",
-    "name": "청계천",
+    "name": "Cheonggyecheon Stream",
+    "name_ko": "청계천",
     "lat": 37.569621,
     "lng": 126.978357,
     "category": "stream",
-    "description": "도심을 가로지르는 복원 하천. 광장에서 시작한다.",
+    "description": "A restored stream crossing downtown Seoul, beginning at Cheonggye Plaza.",
+    "description_ko": "도심을 가로지르는 복원 하천. 광장에서 시작한다.",
     "images": [
       { "src": "assets/landmarks/cheonggyecheon/01.webp" }
     ]
   },
   {
     "id": "jongmyo",
-    "name": "종묘",
+    "name": "Jongmyo Shrine",
+    "name_ko": "종묘",
     "lat": 37.574522,
     "lng": 126.994189,
     "category": "shrine",
-    "description": "조선 왕과 왕비의 신위를 모신 유네스코 세계유산 사당.",
+    "description": "A UNESCO World Heritage shrine enshrining the spirit tablets of Joseon kings and queens.",
+    "description_ko": "조선 왕과 왕비의 신위를 모신 유네스코 세계유산 사당.",
     "images": [
       { "src": "assets/landmarks/jongmyo/01.jpg" }
     ]
   },
   {
     "id": "gwangjang_market",
-    "name": "광장시장",
+    "name": "Gwangjang Market",
+    "name_ko": "광장시장",
     "lat": 37.570016,
     "lng": 126.999782,
     "category": "market",
-    "description": "빈대떡·마약김밥으로 유명한 100년 넘은 전통시장.",
+    "description": "A traditional market over 100 years old, famous for bindae-tteok (mung bean pancakes) and mayak gimbap.",
+    "description_ko": "빈대떡·마약김밥으로 유명한 100년 넘은 전통시장.",
     "images": [
       { "src": "assets/landmarks/gwangjang_market/01.jpg" }
     ]
   },
   {
     "id": "myeongdong_cathedral",
-    "name": "명동성당",
+    "name": "Myeongdong Cathedral",
+    "name_ko": "명동성당",
     "lat": 37.563313,
     "lng": 126.987406,
     "category": "landmark",
-    "description": "한국 천주교의 상징. 고딕 양식의 1898년 완공 성당.",
+    "description": "A symbol of Korean Catholicism; a Gothic cathedral completed in 1898.",
+    "description_ko": "한국 천주교의 상징. 고딕 양식의 1898년 완공 성당.",
     "images": [
       { "src": "assets/landmarks/myeongdong_cathedral/01.jpg" }
     ]
   },
   {
     "id": "namsan_tower",
-    "name": "남산서울타워",
+    "name": "N Seoul Tower",
+    "name_ko": "남산서울타워",
     "lat": 37.551169,
     "lng": 126.988227,
     "category": "tower",
-    "description": "남산 정상의 전망 타워. 서울 시내가 한눈에 보인다.",
+    "description": "An observation tower atop Namsan Mountain offering a panoramic view of Seoul.",
+    "description_ko": "남산 정상의 전망 타워. 서울 시내가 한눈에 보인다.",
     "images": [
       { "src": "assets/landmarks/namsan_tower/01.webp" }
     ]
   },
   {
     "id": "bomun_station",
-    "name": "보문역",
+    "name": "Bomun Station",
+    "name_ko": "보문역",
     "lat": 37.585397,
     "lng": 127.019169,
     "category": "station",
-    "description": "서울 지하철 6호선·우이신설선 환승역. 성북구 보문동.",
+    "description": "A transfer station on Seoul Subway Line 6 and the Ui-Sinseol Line, in Bomun-dong, Seongbuk-gu.",
+    "description_ko": "서울 지하철 6호선·우이신설선 환승역. 성북구 보문동.",
     "images": [
       { "src": "assets/landmarks/bomun_station/01.jpg" }
     ]
